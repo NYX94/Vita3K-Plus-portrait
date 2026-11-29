@@ -18,6 +18,7 @@
 #include <cpu/functions.h>
 #include <kernel/state.h>
 #include <kernel/sync_primitives.h>
+#include <kernel/thread/thread_state.h>
 
 #include <kernel/types.h>
 #include <util/lock_and_find.h>
@@ -81,6 +82,7 @@ inline static int handle_timeout(KernelState &kernel, const ThreadStatePtr &thre
     std::unique_lock<std::mutex> &primitive_lock, WaitingThreadQueuePtr &queue,
     const ThreadDataQueueInterator<WaitingThreadData> &data_it, const char *export_name,
     SceUInt *const timeout) {
+    guest_sched_release_for_block();
     if (timeout) {
         bool status = false;
         auto start = std::chrono::steady_clock::now();
